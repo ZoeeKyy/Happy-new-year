@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id" class="is-scroll-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malam Tahun Baru 2026 — Kenangan &amp; Surat Untuk Pasangan</title>
+  <meta name="description" content="Website perayaan tahun baru romantis untuk pasangan berisi album foto kenangan sepanjang 2026, surat cinta bersegel, serta pemutar lagu." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23230a10'/%3E%3Cpath d='M32 48s-16-9.8-16-21.2C16 20.6 20.8 16 26.5 16c3.2 0 5.5 1.8 5.5 1.8s2.3-1.8 5.5-1.8C43.2 16 48 20.6 48 26.8 48 38.2 32 48 32 48z' fill='%23e85d75'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-scroll-locked">
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+  <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-content">
+        <p id="heroDedication" class="hero-eyebrow">31 DESEMBER 2026 · UNTUK BYCU</p>
+
+        <h1 class="hero-title">
+          As 2026 Fades to Quiet, I Step Into 2027 <em>Still Yours</em>
+        </h1>
+
+        <p id="heroSubtitle" class="hero-subtitle">
+          Terima kasih sudah menjadi rumah paling hangat sepanjang tahun ini. Semua tawa, hujan, perjalanan jauh, dan malam-malam sederhana kita kusimpan rapi di sini.
+        </p>
+
+        <div id="countdownBox" class="countdown-wrap" aria-live="polite">
+          <span id="countdownLabel" class="countdown-label">Menuju Tengah Malam 2027</span>
+          <div class="countdown-grid">
+            <div class="count-box">
+              <span id="cdDays" class="count-num">00</span>
+              <span class="count-unit">Hari</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">:</span>
+            <div class="count-box">
+              <span id="cdHours" class="count-num">00</span>
+              <span class="count-unit">Jam</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">:</span>
+            <div class="count-box">
+              <span id="cdMins" class="count-num">00</span>
+              <span class="count-unit">Menit</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">:</span>
+            <div class="count-box">
+              <span id="cdSecs" class="count-num">00</span>
+              <span class="count-unit">Detik</span>
+            </div>
+          </div>
+          <div id="celebrationBanner" class="celebration-banner">
+            <div class="celebration-year-badge">2027 <span aria-hidden="true">♥</span></div>
+            <p class="celebration-heading">HAPPY NEW YEAR!!!, <span id="celebrationPartnerName">BYCU</span>!</p>
+            <p class="celebration-subtext">
+             New year, same favorite person. Let’s make this one even more fun
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button id="heroPlayStartBtn" type="button" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3" />
+            </svg>
+            <span>Putar Lagu &amp; Buka Kenangan</span>
+          </button>
+
+          <button id="heroFireworksBtn" type="button" class="btn-secondary" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+            </svg>
+            <span>Nyalakan Kembang Api</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 2026 Memory Gallery -->
+    <section id="kenangan" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Echoes of 2026</p>
+            <h2 class="section-title">Fragments of Us, Held in Light</h2>
+            <p class="section-desc">
+              Every quiet laugh and fleeting day of 2026, softly gathered month by month.
+            </p>
+          </div>
+        </div>
+
+        <div id="memoriesByMonth" class="memories-by-month"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Love Letter -->
+    <section id="surat" class="section-block letter-section">
+      <div class="container-narrow">
+        <div class="section-header" style="justify-content: center; text-align: center;">
+        </div>
+
+        <article id="stationeryWrap" class="stationery-wrap">
+          <div id="envelopeSealed" class="envelope-sealed">
+            <p class="envelope-badge">Written With Love</p>
+            <h3 id="envelopeTitle" class="envelope-heading">A Little Note Before the Year Ends</h3>
+            <p class="envelope-sub">
+              Ada sedikit pesan buat kamu
+            </p>
+            <button id="openSealBtn" type="button" class="wax-seal-btn" aria-label="Buka segel surat cinta">
+              <span class="wax-seal-disc">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </span>
+              <span class="wax-seal-label">klik buat buka</span>
+            </button>
+          </div>
+
+          <div id="letterBodyWrap" class="letter-body-wrap">
+            <div class="letter-top-row">
+              <span id="letterFromBadge" class="letter-date">Dari TAJU untuk Diva</span>
+            </div>
+
+            <p id="letterSalutation" class="letter-salutation">Untuk Diva,</p>
+            <div id="letterContent" class="letter-paragraphs"></div>
+            <p id="letterSignature" class="letter-signature"></p>
+
+            <div class="letter-footer-actions">
+              <button id="closeSealBtn" type="button" class="btn-paper-ghost">Lipat Kembali Surat</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Story Lightbox Modal -->
+  <div id="photoLightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-body">
+        <div>
+          <p id="lightboxMeta" class="lightbox-meta"></p>
+          <h3 id="lightboxTitle" class="lightbox-title"></h3>
+          <p id="lightboxStory" class="lightbox-story"></p>
+        </div>
+
+        <div class="lightbox-nav">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="lightboxPrevBtn" type="button" class="btn-secondary" style="padding: 8px 14px; font-size: 13px;">← Sebelumnya</button>
+            <button id="lightboxNextBtn" type="button" class="btn-secondary" style="padding: 8px 14px; font-size: 13px;">Berikutnya →</button>
+            <button id="lightboxEditBtn" type="button" class="btn-secondary" style="padding: 8px 14px; font-size: 13px;">Edit Catatan</button>
+          </div>
+          <button id="lightboxCloseBtn" type="button" class="btn-primary" style="padding: 8px 16px; font-size: 13px;">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalization Slide-Over Drawer -->
+  <div id="customizeDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Sesuaikan Website Kalian</h2>
+        <button id="closeDrawerBtn" type="button" class="icon-btn" aria-label="Tutup panel">✕</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab is-active" data-pane="paneProfile">Profil &amp; Waktu</button>
+        <button type="button" class="drawer-tab" data-pane="panePhotos">Foto 2026</button>
+        <button type="button" class="drawer-tab" data-pane="paneLetter">Surat Utama</button>
+        <button type="button" class="drawer-tab" data-pane="paneExport">Kirim &amp; Unduh</button>
+      </div>
+
+      <div class="drawer-content">
+        <!-- Pane 1: Profile & Countdown -->
+        <div id="paneProfile" class="drawer-pane is-active">
+          <div class="field-group">
+            <label for="inputSenderName">Nama Kamu</label>
+            <input id="inputSenderName" type="text" class="field-input" maxlength="40" />
+          </div>
+          <div class="field-group">
+            <label for="inputPartnerName">Nama Pasangan</label>
+            <input id="inputPartnerName" type="text" class="field-input" maxlength="40" />
+          </div>
+          <div class="field-group">
+            <label for="inputSubtitle">Kalimat Pembuka di Hero</label>
+            <textarea id="inputSubtitle" class="field-textarea"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="inputTargetDate">Waktu Hitung Mundur Tahun Baru</label>
+            <input id="inputTargetDate" type="datetime-local" class="field-input" />
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="previewMidnightBtn" type="button" class="btn-secondary" style="padding: 8px 14px; font-size: 13px;">
+              Simulasikan Tepat Tengah Malam
+            </button>
+            <button id="saveProfileBtn" type="button" class="btn-primary" style="padding: 8px 16px; font-size: 13px;">
+              Simpan Perubahan
+            </button>
+          </div>
+        </div>
+
+        <!-- Pane 2: 2026 Photos -->
+        <div id="panePhotos" class="drawer-pane">
+          <div class="field-group">
+            <label id="photoFileLabel" for="newPhotoFile">Tambah Foto Kenangan 2026 dari Perangkat</label>
+            <input id="newPhotoFile" type="file" accept="image/*" class="field-input" />
+          </div>
+          <div class="field-group">
+            <label for="newPhotoDate">Tanggal / Bulan (opsional)</label>
+            <input id="newPhotoDate" type="text" class="field-input" placeholder="31 DES 2026" />
+          </div>
+          <div class="field-group">
+            <label for="newPhotoLocation">Lokasi (opsional)</label>
+            <input id="newPhotoLocation" type="text" class="field-input" placeholder="Rumah / Jakarta / Bandung" />
+          </div>
+          <div class="field-group">
+            <label for="newPhotoMonth">Bulan di Tahun 2026</label>
+            <select id="newPhotoMonth" class="field-select">
+              <option value="1">Januari 2026</option>
+              <option value="2">Februari 2026</option>
+              <option value="3">Maret 2026</option>
+              <option value="4">April 2026</option>
+              <option value="5">Mei 2026</option>
+              <option value="6">Juni 2026</option>
+              <option value="7">Juli 2026</option>
+              <option value="8">Agustus 2026</option>
+              <option value="9">September 2026</option>
+              <option value="10">Oktober 2026</option>
+              <option value="11">November 2026</option>
+              <option value="12" selected>Desember 2026</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="newPhotoTitle">Judul Kenangan (opsional)</label>
+            <input id="newPhotoTitle" type="text" class="field-input" placeholder="Malam Pergantian Tahun Kita" />
+          </div>
+          <div class="field-group">
+            <label for="newPhotoStory">Cerita di Balik Foto (opsional)</label>
+            <textarea id="newPhotoStory" class="field-textarea" placeholder="Ceritakan kenangan manis dari momen ini..."></textarea>
+          </div>
+          <div id="editPhotoBanner" class="edit-photo-banner" style="display: none;">
+            <span id="editPhotoBannerText">Sedang mengedit foto...</span>
+            <button id="clearPhotoNoteBtn" type="button" class="btn-text-action">Kosongkan Catatan</button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="addNewPhotoSubmitBtn" type="button" class="btn-primary" style="flex: 1; padding: 10px 16px; font-size: 13.5px;">
+              Tambahkan ke Galeri 2026
+            </button>
+            <button id="cancelEditPhotoBtn" type="button" class="btn-secondary" style="display: none; padding: 10px 16px; font-size: 13.5px;">
+              Batal
+            </button>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--line-dark); margin: 8px 0;" />
+          <p style="font-size: 12.5px; color: var(--ink-muted);">Daftar Foto Saat Ini:</p>
+          <div id="photoManageList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+
+        <!-- Pane 3: Letter -->
+        <div id="paneLetter" class="drawer-pane">
+          <div class="field-group">
+            <label for="inputLetterBody">Isi Surat Utama Untuk Pasangan</label>
+            <textarea id="inputLetterBody" class="field-textarea" style="min-height: 240px;"></textarea>
+          </div>
+          <button id="saveLetterBtn" type="button" class="btn-primary" style="padding: 10px 16px; font-size: 13.5px;">
+            Simpan Surat
+          </button>
+        </div>
+
+        <!-- Pane 4: Export & Reset -->
+        <div id="paneExport" class="drawer-pane">
+          <p style="font-size: 14px; color: var(--ink-muted); line-height: 1.65;">
+            Setelah selesai mengganti nama, foto kenangan 2026, surat, dan lagu pilihan kalian, kamu bisa mengunduh website ini menjadi <strong>satu file HTML mandiri</strong> yang langsung bisa dikirim lewat WhatsApp, Google Drive, atau di-hosting gratis.
+          </p>
+          <button id="drawerExportHtmlBtn" type="button" class="btn-primary" style="width: 100%;">
+            Unduh File HTML Siap Kirim
+          </button>
+          <hr style="border: 0; border-top: 1px solid var(--line-dark); margin: 8px 0;" />
+          <button id="resetAllDataBtn" type="button" class="btn-secondary" style="width: 100%; color: var(--rose-bright);">
+            Kembalikan ke Contoh Awal
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <span style="font-size: 12px; color: var(--ink-dim);">Perubahan tersimpan otomatis di browser ini.</span>
+      </div>
+    </div>
+  </div>
+
+  <input id="slotUploadInput" type="file" accept="image/*" class="sr-only" />
+  <script src="app.js"></script>
+</body>
+</html>
