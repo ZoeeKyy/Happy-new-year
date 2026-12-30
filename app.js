@@ -84,7 +84,7 @@
     senderName: "TAJU",
     partnerName: "BYCU",
     heroSubtitle:
-      "Terima kasih sudah menjadi rumah paling hangat sepanjang tahun ini. Semua tawa, hujan, perjalanan jauh, dan malam-malam sederhana kita kusimpan rapi di sini.",
+      "Before the year ends. I hope you know how much you mean to me. Thank you for being part of my story, for staying through my ups and downs, and for making this year a little more meaningful.",
     targetDate: "2027-01-01T00:00",
     simulateMidnight: false,
     memories: [],
@@ -1461,13 +1461,16 @@
       });
     }
 
-    document.getElementById("lightboxEditBtn").addEventListener("click", () => {
-      if (!currentLightboxId) return;
-      const targetId = currentLightboxId;
-      closeLightbox();
-      openDrawer("panePhotos");
-      startEditPhoto(targetId);
-    });
+    const lbEditBtn = document.getElementById("lightboxEditBtn");
+    if (lbEditBtn) {
+      lbEditBtn.addEventListener("click", () => {
+        if (!currentLightboxId) return;
+        const targetId = currentLightboxId;
+        closeLightbox();
+        openDrawer("panePhotos");
+        startEditPhoto(targetId);
+      });
+    }
 
     document.getElementById("cancelEditPhotoBtn").addEventListener("click", () => {
       resetPhotoForm();
@@ -1596,20 +1599,26 @@
     document.getElementById("photoLightbox").addEventListener("click", (e) => {
       if (e.target.id === "photoLightbox") closeLightbox();
     });
-    document.getElementById("lightboxPrevBtn").addEventListener("click", () => {
-      const sorted = getSortedMemories();
-      if (!sorted.length) return;
-      const curIdx = sorted.findIndex((m) => m.id === currentLightboxId);
-      const prevIdx = (curIdx - 1 + sorted.length) % sorted.length;
-      openLightbox(sorted[prevIdx].id);
-    });
-    document.getElementById("lightboxNextBtn").addEventListener("click", () => {
-      const sorted = getSortedMemories();
-      if (!sorted.length) return;
-      const curIdx = sorted.findIndex((m) => m.id === currentLightboxId);
-      const nextIdx = (curIdx + 1) % sorted.length;
-      openLightbox(sorted[nextIdx].id);
-    });
+    const lbPrevBtn = document.getElementById("lightboxPrevBtn");
+    if (lbPrevBtn) {
+      lbPrevBtn.addEventListener("click", () => {
+        const sorted = getSortedMemories();
+        if (!sorted.length) return;
+        const curIdx = sorted.findIndex((m) => m.id === currentLightboxId);
+        const prevIdx = (curIdx - 1 + sorted.length) % sorted.length;
+        openLightbox(sorted[prevIdx].id);
+      });
+    }
+    const lbNextBtn = document.getElementById("lightboxNextBtn");
+    if (lbNextBtn) {
+      lbNextBtn.addEventListener("click", () => {
+        const sorted = getSortedMemories();
+        if (!sorted.length) return;
+        const curIdx = sorted.findIndex((m) => m.id === currentLightboxId);
+        const nextIdx = (curIdx + 1) % sorted.length;
+        openLightbox(sorted[nextIdx].id);
+      });
+    }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
